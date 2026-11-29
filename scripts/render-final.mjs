@@ -35,7 +35,7 @@ fs.mkdirSync(work, { recursive: true });
 // ── video per segmen ────────────────────────────────────────────────────────
 console.log("bundle…");
 const serveUrl = await bundle({ entryPoint: path.resolve("src/index.ts") });
-const composition = await selectComposition({ serveUrl, id: comp, chromiumOptions: { gl } });
+const composition = await selectComposition({ serveUrl, id: comp, chromiumOptions: { gl }, timeoutInMilliseconds: 120000 });
 const { durationInFrames: N, fps } = composition;
 const per = Math.max(1, Math.round(segSec * fps));
 const total = Math.ceil(N / per);
@@ -47,7 +47,7 @@ for (let a = 0, k = 0; a < N; a += per, k++) {
   if (fs.existsSync(file) && fs.statSync(file).size > 1000) continue; // sudah ada → lanjut
   const tmp = file.replace(".mp4", ".part.mp4");
   const t0 = Date.now();
-  await renderMedia({ serveUrl, composition, codec: "h264", crf, muted: true, frameRange: [a, b], outputLocation: tmp, chromiumOptions: { gl }, pixelFormat: "yuv420p" });
+  await renderMedia({ serveUrl, composition, codec: "h264", crf, muted: true, frameRange: [a, b], outputLocation: tmp, chromiumOptions: { gl }, pixelFormat: "yuv420p", delayRenderTimeoutInMilliseconds: 120000 });
   fs.renameSync(tmp, file);
   console.log(`segmen ${k + 1}/${total} (frame ${a}–${b}) ${((Date.now() - t0) / 1000).toFixed(0)} dtk`);
 }
