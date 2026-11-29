@@ -31,7 +31,28 @@ jobs:
           python3 -m venv .venv
           .venv/bin/pip install --disable-pip-version-check edge-tts faster-whisper
           mkdir -p public/audio
-          .venv/bin/edge-tts --voice id-ID-ArdiNeural --file src/films/bus-terakhir/narration.txt --write-media public/audio/bus-terakhir-vo.mp3
+          # Edge TTS can occasionally close the websocket before audio starts.
+          # Retry with the requested male voice, then use the Indonesian female fallback.
+          success=0
+          for attempt in 1 2 3; do
+            if .venv/bin/edge-tts --voice id-ID-ArdiNeural --rate=-5% --file src/films/bus-terakhir/narration.txt --write-media public/audio/bus-terakhir-vo.mp3; then
+              success=1
+              break
+            fi
+            echo "ArdiNeural attempt $attempt failed; retrying..."
+            sleep 8
+          done
+          if [ "$success" -ne 1 ]; then
+            for attempt in 1 2 3; do
+              if .venv/bin/edge-tts --voice id-ID-GadisNeural --rate=-5% --file src/films/bus-terakhir/narration.txt --write-media public/audio/bus-terakhir-vo.mp3; then
+                success=1
+                break
+              fi
+              echo "GadisNeural attempt $attempt failed; retrying..."
+              sleep 8
+            done
+          fi
+          test "$success" -eq 1
       - name: Transcribe narration for word-synced subtitles
         run: |
           .venv/bin/python scripts/transcribe.py public/audio/bus-terakhir-vo.mp3 src/films/bus-terakhir/words.json small id
