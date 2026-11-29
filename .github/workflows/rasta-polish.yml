@@ -1,0 +1,51 @@
+name: RASTA Video Polish
+
+on:
+  workflow_dispatch:
+    inputs:
+      source_run_id:
+        description: 'Run ID render video sumber (sudah diisi dengan render terakhir)'
+        required: true
+        default: '46256010045'
+      source_artifact:
+        description: 'Nama artifact video sumber'
+        required: true
+        default: 'rasta-video-6'
+      output_file:
+        description: 'Nama MP4 hasil optimasi editing'
+        required: true
+        default: 'rasta-video-polished.mp4'
+
+permissions:
+  actions: read
+  contents: read
+
+jobs:
+  polish:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install FFmpeg
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y ffmpeg
+      - name: Download existing rendered video
+        uses: actions/download-artifact@v4
+        with:
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          repository: ${{ github.repository }}
+          run-id: ${{ inputs.source_run_id }}
+          name: ${{ inputs.source_artifact }}
+          path: source
+      - name: Polish visual editing without 3D rerender
+        run: |
+          INPUT="$(find source -type f -name '*.mp4' -print -quit)"
+          test -n "$INPUT" || { echo "MP4 sumber tidak ditemukan"; exit 1; }
+          bash scripts/polish-video.sh "$INPUT" "out/${{ inputs.output_file }}"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: rasta-video-polished
+          path: out/${{ inputs.output_file }}
+          if-no-files-found: error
+          retention-days: 3
