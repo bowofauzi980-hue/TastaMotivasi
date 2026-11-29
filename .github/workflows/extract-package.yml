@@ -1,4 +1,3 @@
-
 name: Ekstrak Paket RASTA RobMotion
 
 on:
@@ -25,7 +24,6 @@ jobs:
 
           cp -a /tmp/rasta/template/. .
           mkdir -p .github/workflows references
-          cp /tmp/rasta/.github/workflows/rasta-render.yml .github/workflows/
           cp /tmp/rasta/SKILL.md .
           cp -a /tmp/rasta/references/. references/
           cp /tmp/rasta/CLOUD-SETUP-ID.md .
