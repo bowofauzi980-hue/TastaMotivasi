@@ -4,13 +4,25 @@ on:
   workflow_dispatch:
     inputs:
       composition:
-        description: 'ID komposisi Remotion'
+        description: 'ID komposisi Remotion (contoh: DemoFinal)'
         required: true
-        default: 'DemoPreview'
+        default: 'DemoFinal'
       output_file:
         description: 'Nama file MP4'
         required: true
         default: 'rasta-video.mp4'
+      voiceover_file:
+        description: 'Path narasi di repo, contoh: public/audio/narasi.wav (kosongkan jika tanpa narasi)'
+        required: false
+        default: ''
+      music_file:
+        description: 'Path musik di repo, contoh: public/audio/musik.mp3 (kosongkan jika tanpa musik)'
+        required: false
+        default: ''
+      voiceover_offset:
+        description: 'Detik mulai narasi'
+        required: false
+        default: '0'
 permissions:
   contents: read
 jobs:
@@ -22,15 +34,34 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22.13.0'
-      - run: sudo apt-get update && sudo apt-get install -y ffmpeg
-      - run: npm install
-      - run: npm run typecheck
-      - name: Render MP4
+      - name: Install FFmpeg
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y ffmpeg
+      - name: Install dependencies
+        run: npm install
+      - name: Type check
+        run: npm run typecheck
+      - name: Render video and mix audio
         env:
           GL: swangle
+          COMPOSITION: ${{ inputs.composition }}
+          OUTPUT_FILE: ${{ inputs.output_file }}
+          VOICEOVER_FILE: ${{ inputs.voiceover_file }}
+          MUSIC_FILE: ${{ inputs.music_file }}
+          VOICEOVER_OFFSET: ${{ inputs.voiceover_offset }}
         run: |
           mkdir -p out
-          npx remotion render "${{ inputs.composition }}" "out/${{ inputs.output_file }}" --codec=h264 --gl=swangle
+          args=(--comp="$COMPOSITION" --out="out/$OUTPUT_FILE")
+          if [ -n "$VOICEOVER_FILE" ]; then
+            test -f "$VOICEOVER_FILE" || { echo "File narasi tidak ditemukan: $VOICEOVER_FILE"; exit 1; }
+            args+=(--vo="$VOICEOVER_FILE" --offset="$VOICEOVER_OFFSET")
+          fi
+          if [ -n "$MUSIC_FILE" ]; then
+            test -f "$MUSIC_FILE" || { echo "File musik tidak ditemukan: $MUSIC_FILE"; exit 1; }
+            args+=(--music="$MUSIC_FILE")
+          fi
+          node scripts/render-final.mjs "${args[@]}"
       - uses: actions/upload-artifact@v4
         with:
           name: rasta-video-${{ github.run_number }}
