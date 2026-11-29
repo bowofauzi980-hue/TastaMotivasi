@@ -1,0 +1,40 @@
+name: RASTA Cloud Render
+
+on:
+  workflow_dispatch:
+    inputs:
+      composition:
+        description: 'ID komposisi Remotion'
+        required: true
+        default: 'DemoPreview'
+      output_file:
+        description: 'Nama file MP4'
+        required: true
+        default: 'rasta-video.mp4'
+permissions:
+  contents: read
+jobs:
+  render:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 360
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22.13.0'
+          cache: 'npm'
+      - run: sudo apt-get update && sudo apt-get install -y ffmpeg
+      - run: npm install
+      - run: npm run typecheck
+      - name: Render MP4
+        env:
+          GL: swangle
+        run: |
+          mkdir -p out
+          npx remotion render "${{ inputs.composition }}" "out/${{ inputs.output_file }}" --codec=h264 --gl=swangle
+      - uses: actions/upload-artifact@v4
+        with:
+          name: rasta-video-${{ github.run_number }}
+          path: out/*.mp4
+          if-no-files-found: error
+          retention-days: 3
