@@ -1,4 +1,4 @@
-// RobMotion — daftar komposisi. Preview 540×960 @30 dan Final 1080×1920 @60.
+// RobMotion — preview 540×960 @30 dan render final ringan 720×1280 @30 (lebih cepat untuk cloud).
 import React from "react";
 import { Composition } from "remotion";
 import { Demo } from "./films/demo/film.tsx";
@@ -6,7 +6,7 @@ import { Konstantinopel } from "./films/konstantinopel/film.ts";
 import type { FilmProps } from "./engine/Film.tsx";
 
 const PREVIEW = { width: 540, height: 960, fps: 30 };
-const FINAL = { width: 1080, height: 1920, fps: 60 };
+const FINAL = { width: 720, height: 1280, fps: 30 };
 
 type Entry = { id: string; film: { Film: React.FC<FilmProps>; seconds: number } };
 
