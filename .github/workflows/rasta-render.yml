@@ -6,7 +6,7 @@ on:
       composition:
         description: 'ID komposisi Remotion (contoh: DemoFinal)'
         required: true
-        default: 'DemoFinal'
+        default: 'KonstantinopelFinal'
       output_file:
         description: 'Nama file MP4'
         required: true
