@@ -26,7 +26,7 @@ const music = arg("music");
 const musicDb = Number(arg("musicDb", "-20"));
 const sfx = arg("sfx");
 const segSec = Number(arg("seg", "8"));
-const crf = Number(arg("crf", "16"));
+const crf = Number(arg("crf", "18"));
 const gl = process.env.GL || "angle";
 
 const work = path.join(path.dirname(out), `.${path.basename(out, ".mp4")}_seg`);
