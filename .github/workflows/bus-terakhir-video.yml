@@ -68,7 +68,7 @@ jobs:
         run: |
           npm run typecheck
           mkdir -p out
-          node scripts/render-final.mjs --comp=BusTerakhir --out=out/bus-terakhir.mp4 --vo=public/audio/bus-terakhir-vo.mp3 --music=public/audio/bus-terakhir-music.wav --musicDb=-23 --sfx=public/audio/bus-terakhir-sfx.wav --seg=6 --crf=19
+          node scripts/render-final.mjs --comp=BusTerakhirFinal --out=out/bus-terakhir.mp4 --vo=public/audio/bus-terakhir-vo.mp3 --music=public/audio/bus-terakhir-music.wav --musicDb=-23 --sfx=public/audio/bus-terakhir-sfx.wav --seg=6 --crf=19
       - uses: actions/upload-artifact@v4
         with:
           name: rasta-bus-terakhir
