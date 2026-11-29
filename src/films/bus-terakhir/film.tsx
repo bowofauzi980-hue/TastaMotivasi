@@ -1,8 +1,8 @@
-// RASTA — Bus Terakhir Jam 12 Malam. Set 3D sinematik bergaya blocky.
+// RASTA — Bus Terakhir Jam 12 Malam. Visual diperhalus; cerita, shot, timing, audio, caption tetap.
 import React from "react";
 import { createFilm, type ShotDef } from "../../engine/Film.tsx";
 import { Ground, S } from "../../engine/parts.tsx";
-import { box, sphere } from "../../engine/geo.ts";
+import { box, sphere, cyl } from "../../engine/geo.ts";
 import { plastic, glow, metal } from "../../engine/mats.ts";
 import { makeCaptions } from "../../engine/captions.ts";
 import rawWords from "./words.json";
@@ -17,23 +17,28 @@ const lamp = glow("#f6d99a", 2.5);
 
 const Person: React.FC<{x:number;y?:number;z:number;ghost?:boolean;turn?:number}> = ({x,y=0,z,ghost=false,turn=0}) => (
  <group position={[x,y,z]} rotation={[0,turn,0]}>
-  <mesh geometry={box(1.05,1.5,0.62,0.12)} material={ghost?paleCloth:darkCloth} position={[0,2.15,0]} {...S}/>
-  <mesh geometry={sphere(0.48,20,14)} material={ghost?plastic("#b9c2c7",0.8):skin} position={[0,3.25,0.02]} {...S}/>
-  <mesh geometry={box(0.22,0.12,0.08)} material={plastic("#11151a")} position={[-0.16,3.3,0.43]}/>
-  <mesh geometry={box(0.22,0.12,0.08)} material={plastic("#11151a")} position={[0.16,3.3,0.43]}/>
-  <mesh geometry={box(0.32,0.08,0.08)} material={plastic("#30201d")} position={[0,3.02,0.43]}/>
-  <mesh geometry={box(0.35,1.3,0.38,0.08)} material={darkCloth} position={[-0.38,0.9,0]}/>
-  <mesh geometry={box(0.35,1.3,0.38,0.08)} material={darkCloth} position={[0.38,0.9,0]}/>
+  {/* Siluet manusia halus: badan, leher, kepala, rambut, mata, lengan dan kaki */}
+  <mesh geometry={sphere(0.58,32,24)} material={ghost?paleCloth:darkCloth} position={[0,2.12,0]} scale={[0.86,1.34,0.72]} {...S}/>
+  <mesh geometry={cyl(0.17,0.19,0.32,24)} material={ghost?plastic("#b9c2c7",0.8):skin} position={[0,2.95,0]} {...S}/>
+  <mesh geometry={sphere(0.46,32,24)} material={ghost?plastic("#b9c2c7",0.8):skin} position={[0,3.34,0.03]} {...S}/>
+  <mesh geometry={sphere(0.48,32,20)} material={plastic(ghost?"#343b47":"#11151a")} position={[0,3.56,-0.08]} scale={[1.02,0.56,1]} {...S}/>
+  <mesh geometry={sphere(0.075,16,12)} material={plastic("#11151a")} position={[-0.16,3.34,0.42]}/>
+  <mesh geometry={sphere(0.075,16,12)} material={plastic("#11151a")} position={[0.16,3.34,0.42]}/>
+  <mesh geometry={sphere(0.12,16,12)} material={plastic("#30201d")} position={[0,3.12,0.42]} scale={[1,0.38,0.5]}/>
+  <mesh geometry={sphere(0.24,20,16)} material={ghost?paleCloth:darkCloth} position={[-0.58,2.35,0]} scale={[0.62,1.5,0.58]} {...S}/>
+  <mesh geometry={sphere(0.24,20,16)} material={ghost?paleCloth:darkCloth} position={[0.58,2.35,0]} scale={[0.62,1.5,0.58]} {...S}/>
+  <mesh geometry={sphere(0.24,20,16)} material={darkCloth} position={[-0.32,0.72,0]} scale={[0.58,1.28,0.58]} {...S}/>
+  <mesh geometry={sphere(0.24,20,16)} material={darkCloth} position={[0.32,0.72,0]} scale={[0.58,1.28,0.58]} {...S}/>
  </group>
 );
 
 const BusExterior: React.FC<{t:number}> = ({t}) => (
  <group position={[0,0,-4]}>
-  <mesh geometry={box(7,4.6,13,0.45)} material={busPaint} position={[0,2.8,0]} {...S}/>
-  <mesh geometry={box(6.2,1.35,0.08,0.08)} material={glass} position={[0,3.35,6.55]}/>
-  {[-2.25,-0.75,0.75,2.25].map(x=><mesh key={x} geometry={box(1.05,1.25,0.1,0.05)} material={glass} position={[x,3.35,-6.56]}/>)}
+  <mesh geometry={box(7,4.6,13,0.85,5)} material={busPaint} position={[0,2.8,0]} {...S}/>
+  <mesh geometry={box(6.2,1.35,0.08,0.25,5)} material={glass} position={[0,3.35,6.55]}/>
+  {[-2.25,-0.75,0.75,2.25].map(x=><mesh key={x} geometry={box(1.05,1.25,0.1,0.2,5)} material={glass} position={[x,3.35,-6.56]}/>)}
   {[-2.5,2.5].map(x=><mesh key={x} geometry={box(0.7,0.35,0.12)} material={lamp} position={[x,1.35,6.58]}/>)}
-  {[-2.3,2.3].map(x=><mesh key={x} geometry={box(1.3,1.3,0.5,0.2)} material={rubber} position={[x,0.7,3.7]}/>)}
+  {[-2.3,2.3].map(x=><mesh key={x} geometry={box(1.3,1.3,0.5,0.45,5)} material={rubber} position={[x,0.7,3.7]}/>)}
   <mesh geometry={box(6.4,0.18,0.3)} material={metal("#b5bdc7")} position={[0,0.45,0]}/>
  </group>
 );
@@ -43,12 +48,12 @@ const Cabin: React.FC<{t:number;passenger?:boolean}> = ({t,passenger=false}) => 
   <mesh geometry={box(10,0.25,17)} material={plastic("#252b34")} position={[0,0,-1]}/>
   <mesh geometry={box(10,6,0.35)} material={busPaint} position={[0,3,-9.2]}/>
   <mesh geometry={box(9.5,2.2,0.12)} material={glass} position={[0,4,-8.98]}/>
-  <mesh geometry={box(0.25,5.8,17)} material={busPaint} position={[-5,3,-1]}/>
+  <mesh geometry={box(0.25,5.8,17,0.12,3)} material={busPaint} position={[-5,3,-1]}/>
   <mesh geometry={box(0.25,5.8,17)} material={busPaint} position={[5,3,-1]}/>
   {[-3.5,-0.5,2.5,5.5].map((z,i)=><group key={z} position={[0,0,z]}>
     {[-3.2,3.2].map(x=><group key={x} position={[x,0,0]}>
-      <mesh geometry={box(2.2,0.6,2,0.15)} material={plastic("#343d49")} position={[0,0.65,0]}/>
-      <mesh geometry={box(2.2,2.1,0.55,0.12)} material={plastic("#414b59")} position={[0,1.9,-0.72]}/>
+      <mesh geometry={box(2.2,0.6,2,0.28,5)} material={plastic("#343d49")} position={[0,0.65,0]}/>
+      <mesh geometry={box(2.2,2.1,0.55,0.28,5)} material={plastic("#414b59")} position={[0,1.9,-0.72]}/>
     </group>)}
   </group>)}
   <mesh geometry={box(2.8,0.5,1.6)} material={plastic("#10151d")} position={[0,1.15,6.6]}/>
