@@ -5,6 +5,7 @@ import { Ground, S } from "../../engine/parts.tsx";
 import { box, sphere } from "../../engine/geo.ts";
 import { plastic, glow, metal } from "../../engine/mats.ts";
 import { makeCaptions } from "../../engine/captions.ts";
+import rawWords from "./words.json";
 
 const busPaint = plastic("#182638", 0.38);
 const glass = plastic("#172d40", 0.18);
@@ -82,5 +83,5 @@ const Shots: ShotDef[] = [
  {at:82,set:"twist",look:"night",cam:{p:[[0,4,9],[0,3.4,7]],t:[[0,3,-3],[0,3,-4]],fov:[38,29]},punch:[{at:84,amt:0.2}],render:({T})=><><Cabin t={T} passenger/><Person x={0} z={-5.2} ghost/><mesh geometry={box(2.2,0.08,0.65)} material={metal("#9ba5b2")} position={[0,5.2,5.4]} rotation={[-0.2,0,0]}/></>},
 ];
 
-const CAPTIONS = makeCaptions({words:[]});
+const CAPTIONS = makeCaptions(rawWords);
 export const BusTerakhir = createFilm({shots:Shots,captions:CAPTIONS,offset:0,voLen:96,tail:1.2});
