@@ -8,6 +8,7 @@ on:
       - 'src/engine/**'
       - 'package.json'
       - 'package-lock.json'
+      - '.github/workflows/bus-terakhir-check.yml'
   workflow_dispatch:
 permissions:
   contents: read
