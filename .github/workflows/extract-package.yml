@@ -1,0 +1,42 @@
+
+name: Ekstrak Paket RASTA RobMotion
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  extract:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Ambil repository
+        uses: actions/checkout@v4
+        with:
+          token: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Ekstrak paket RobMotion
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y unzip
+          mkdir -p /tmp/rasta
+          unzip -q RASTA-RobMotion-GitHub-Ready.zip -d /tmp/rasta
+
+          cp -a /tmp/rasta/template/. .
+          mkdir -p .github/workflows references
+          cp /tmp/rasta/.github/workflows/rasta-render.yml .github/workflows/
+          cp /tmp/rasta/SKILL.md .
+          cp -a /tmp/rasta/references/. references/
+          cp /tmp/rasta/CLOUD-SETUP-ID.md .
+          cp /tmp/rasta/README.md RASTA-README.md
+
+          rm -f RASTA-RobMotion-GitHub-Ready.zip
+
+      - name: Simpan hasil ekstraksi
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -m "Install RASTA RobMotion engine" || echo "Tidak ada perubahan"
+          git push
