@@ -3,6 +3,7 @@ import React from "react";
 import { Composition } from "remotion";
 import { Demo } from "./films/demo/film.tsx";
 import { Konstantinopel } from "./films/konstantinopel/film.ts";
+import { BusTerakhir } from "./films/bus-terakhir/film.tsx";
 import type { FilmProps } from "./engine/Film.tsx";
 
 const PREVIEW = { width: 540, height: 960, fps: 30 };
@@ -13,6 +14,7 @@ type Entry = { id: string; film: { Film: React.FC<FilmProps>; seconds: number } 
 const FILMS: Entry[] = [
   { id: "Demo", film: Demo },
   { id: "Konstantinopel", film: Konstantinopel },
+  { id: "BusTerakhir", film: BusTerakhir },
 ];
 
 export const RemotionRoot: React.FC = () => (
