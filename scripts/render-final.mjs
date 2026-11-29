@@ -47,7 +47,7 @@ for (let a = 0, k = 0; a < N; a += per, k++) {
   if (fs.existsSync(file) && fs.statSync(file).size > 1000) continue; // sudah ada → lanjut
   const tmp = file.replace(".mp4", ".part.mp4");
   const t0 = Date.now();
-  await renderMedia({ serveUrl, composition, codec: "h264", crf, muted: true, frameRange: [a, b], outputLocation: tmp, chromiumOptions: { gl }, pixelFormat: "yuv420p", delayRenderTimeoutInMilliseconds: 120000 });
+  await renderMedia({ serveUrl, composition, codec: "h264", crf, muted: true, frameRange: [a, b], outputLocation: tmp, chromiumOptions: { gl }, pixelFormat: "yuv420p", timeoutInMilliseconds: 600000, delayRenderTimeoutInMilliseconds: 600000 });
   fs.renameSync(tmp, file);
   console.log(`segmen ${k + 1}/${total} (frame ${a}–${b}) ${((Date.now() - t0) / 1000).toFixed(0)} dtk`);
 }
