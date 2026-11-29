@@ -11,12 +11,25 @@ on:
         description: 'Nama file MP4'
         required: true
         default: 'rasta-video.mp4'
+      narration_text:
+        description: 'Teks narasi bahasa Indonesia (isi untuk membuat suara otomatis)'
+        required: false
+        type: string
+        default: ''
+      narration_voice:
+        description: 'Suara narator'
+        required: true
+        type: choice
+        options:
+          - id-ID-ArdiNeural
+          - id-ID-GadisNeural
+        default: id-ID-ArdiNeural
       voiceover_file:
-        description: 'Path narasi di repo, contoh: public/audio/narasi.wav (kosongkan jika tanpa narasi)'
+        description: 'Path file narasi yang sudah ada (opsional; mengutamakan file ini jika diisi)'
         required: false
         default: ''
       music_file:
-        description: 'Path musik di repo, contoh: public/audio/musik.mp3 (kosongkan jika tanpa musik)'
+        description: 'Path musik di repo, contoh: public/audio/musik.mp3 (opsional)'
         required: false
         default: ''
       voiceover_offset:
@@ -42,12 +55,23 @@ jobs:
         run: npm install
       - name: Type check
         run: npm run typecheck
+      - name: Generate Indonesian narration
+        if: ${{ inputs.narration_text != '' && inputs.voiceover_file == '' }}
+        env:
+          NARRATION_TEXT: ${{ inputs.narration_text }}
+          NARRATION_VOICE: ${{ inputs.narration_voice }}
+        run: |
+          python3 -m venv .venv-tts
+          .venv-tts/bin/pip install --disable-pip-version-check edge-tts
+          mkdir -p public/audio
+          .venv-tts/bin/edge-tts --voice "$NARRATION_VOICE" --text "$NARRATION_TEXT" --write-media public/audio/auto-narasi.mp3
       - name: Render video and mix audio
         env:
           GL: swangle
           COMPOSITION: ${{ inputs.composition }}
           OUTPUT_FILE: ${{ inputs.output_file }}
           VOICEOVER_FILE: ${{ inputs.voiceover_file }}
+          NARRATION_TEXT: ${{ inputs.narration_text }}
           MUSIC_FILE: ${{ inputs.music_file }}
           VOICEOVER_OFFSET: ${{ inputs.voiceover_offset }}
         run: |
@@ -56,6 +80,9 @@ jobs:
           if [ -n "$VOICEOVER_FILE" ]; then
             test -f "$VOICEOVER_FILE" || { echo "File narasi tidak ditemukan: $VOICEOVER_FILE"; exit 1; }
             args+=(--vo="$VOICEOVER_FILE" --offset="$VOICEOVER_OFFSET")
+          elif [ -n "$NARRATION_TEXT" ]; then
+            test -f public/audio/auto-narasi.mp3 || { echo "Pembuatan narasi otomatis gagal."; exit 1; }
+            args+=(--vo=public/audio/auto-narasi.mp3 --offset="$VOICEOVER_OFFSET")
           fi
           if [ -n "$MUSIC_FILE" ]; then
             test -f "$MUSIC_FILE" || { echo "File musik tidak ditemukan: $MUSIC_FILE"; exit 1; }
