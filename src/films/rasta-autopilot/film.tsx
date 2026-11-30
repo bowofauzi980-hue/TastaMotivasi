@@ -7,6 +7,7 @@ import { makeCaptions } from "../../engine/captions.ts";
 import { createFilm, type ShotDef } from "../../engine/Film.tsx";
 import * as P from "../../engine/poses.ts";
 
+// RASTA AUTOPILOT: first quality-render validation.
 const HERO: Outfit = {
   skin: "#d69a72", shirt: "#171b24", sleeve: "#171b24", pants: "#252a35",
   shoes: "#d9473f", hat: "none", hair: "#17120f", trim: "#d83b35"
