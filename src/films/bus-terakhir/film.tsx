@@ -2,7 +2,7 @@
 import React from "react";
 import { createFilm, type ShotDef } from "../../engine/Film.tsx";
 import { Ground, S } from "../../engine/parts.tsx";
-import { box, sphere, cyl, torus } from "../../engine/geo.ts";
+import { box, sphere, cyl } from "../../engine/geo.ts";
 import { plastic, glow, metal } from "../../engine/mats.ts";
 import { makeCaptions } from "../../engine/captions.ts";
 import rawWords from "./words.json";
