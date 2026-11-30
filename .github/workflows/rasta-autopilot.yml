@@ -1,0 +1,65 @@
+name: RASTA Animation Autopilot — Quality Render
+on:
+  push:
+    paths:
+      - 'src/films/rasta-autopilot/**'
+      - 'src/Root.tsx'
+      - '.github/workflows/rasta-autopilot.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  render:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 180
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22.13.0'
+          cache: npm
+      - name: Install render tools
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y ffmpeg
+          python3 -m venv .venv-tts
+          .venv-tts/bin/pip install --disable-pip-version-check edge-tts
+      - name: Install project
+        run: npm install
+      - name: Validate TypeScript
+        run: npm run typecheck
+      - name: Create narration
+        run: |
+          mkdir -p public/audio out
+          .venv-tts/bin/edge-tts --voice id-ID-ArdiNeural --text "Pernah merasa hidup terlalu berat? Jangan menyerah hanya karena hari ini sulit. Langkah kecil yang kamu ambil hari ini bisa mengubah masa depanmu. Terus melangkah. Cahaya selalu menunggu mereka yang tidak berhenti." --write-media public/audio/rasta-narasi.mp3
+          test -s public/audio/rasta-narasi.mp3
+      - name: Render full film and mix sound
+        env:
+          GL: swangle
+        run: |
+          node scripts/render-final.mjs --comp=RastaAutopilotFinal --out=out/RASTA-ANIMATION.mp4 --vo=public/audio/rasta-narasi.mp3 --offset=0 --seg=4 --crf=18
+      - name: Verify final MP4 and audio
+        run: |
+          set -euo pipefail
+          test -s out/RASTA-ANIMATION.mp4
+          ffprobe -v error -select_streams v:0 -show_entries stream=codec_name,width,height,r_frame_rate -of json out/RASTA-ANIMATION.mp4 > out/video-check.json
+          ffprobe -v error -select_streams a:0 -show_entries stream=codec_name,sample_rate,channels -of json out/RASTA-ANIMATION.mp4 > out/audio-check.json
+          DURATION=$(ffprobe -v error -show_entries format=duration -of default=nw=1:nk=1 out/RASTA-ANIMATION.mp4)
+          awk -v d="$DURATION" 'BEGIN { if (d < 16 || d > 25) exit 1 }'
+          test "$(jq '.streams | length' out/video-check.json)" -ge 1
+          test "$(jq '.streams | length' out/audio-check.json)" -ge 1
+          ffmpeg -v error -i out/RASTA-ANIMATION.mp4 -f null -
+          ffmpeg -i out/RASTA-ANIMATION.mp4 -af volumedetect -f null - 2> out/audio-levels.txt
+          grep -q 'mean_volume' out/audio-levels.txt
+          printf 'PASS: MP4 decodes; video and audio tracks present; duration %s seconds\n' "$DURATION" | tee out/QUALITY-REPORT.txt
+      - uses: actions/upload-artifact@v4
+        with:
+          name: RASTA-ANIMATION-FINAL
+          path: |
+            out/RASTA-ANIMATION.mp4
+            out/QUALITY-REPORT.txt
+            out/video-check.json
+            out/audio-check.json
+            out/audio-levels.txt
+          if-no-files-found: error
+          retention-days: 7
