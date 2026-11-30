@@ -2,7 +2,7 @@
 import React from "react";
 import { createFilm, type ShotDef } from "../../engine/Film.tsx";
 import { Ground, S } from "../../engine/parts.tsx";
-import { box, sphere, cyl } from "../../engine/geo.ts";
+import { box, sphere, cyl, torus } from "../../engine/geo.ts";
 import { plastic, glow, metal } from "../../engine/mats.ts";
 import { makeCaptions } from "../../engine/captions.ts";
 import rawWords from "./words.json";
@@ -14,6 +14,10 @@ const skin = plastic("#b98565");
 const darkCloth = plastic("#171c25");
 const paleCloth = plastic("#b9b5a9");
 const lamp = glow("#f6d99a", 2.5);
+const chrome = metal("#a9b8c8", 0.22);
+const warm = glow("#ffb45c", 1.8);
+const coat = plastic("#252c38", 0.82);
+const ghostSkin = plastic("#c6ccd3", 0.7);
 
 const Person: React.FC<{x:number;y?:number;z:number;ghost?:boolean;turn?:number}> = ({x,y=0,z,ghost=false,turn=0}) => (
  <group position={[x,y,z]} rotation={[0,turn,0]}>
@@ -22,6 +26,13 @@ const Person: React.FC<{x:number;y?:number;z:number;ghost?:boolean;turn?:number}
   <mesh geometry={cyl(0.17,0.19,0.32,24)} material={ghost?plastic("#b9c2c7",0.8):skin} position={[0,2.95,0]} {...S}/>
   <mesh geometry={sphere(0.46,32,24)} material={ghost?plastic("#b9c2c7",0.8):skin} position={[0,3.34,0.03]} {...S}/>
   <mesh geometry={sphere(0.48,32,20)} material={plastic(ghost?"#343b47":"#11151a")} position={[0,3.56,-0.08]} scale={[1.02,0.56,1]} {...S}/>
+  <mesh geometry={sphere(0.11,18,12)} material={ghost?ghostSkin:skin} position={[-0.43,3.28,0.02]} {...S}/>
+  <mesh geometry={sphere(0.11,18,12)} material={ghost?ghostSkin:skin} position={[0.43,3.28,0.02]} {...S}/>
+  <mesh geometry={sphere(0.13,18,12)} material={ghost?ghostSkin:skin} position={[0,3.22,0.43]} scale={[0.75,0.9,0.8]} {...S}/>
+  <mesh geometry={sphere(0.22,24,16)} material={plastic(ghost?"#424a55":"#0c1015")} position={[0.28,3.63,0.12]} scale={[0.85,0.55,0.9]} {...S}/>
+  <mesh geometry={box(0.18,0.65,0.16,0.08)} material={coat} position={[0,2.5,0.38]} {...S}/>
+  <mesh geometry={sphere(0.13,16,12)} material={plastic("#c4b89c")} position={[0,2.68,0.4]} scale={[1.5,0.55,0.5]} {...S}/>
+  {[2.45,2.2,1.95].map(yy=><mesh key={yy} geometry={sphere(0.035,10,8)} material={chrome} position={[0,yy,0.42]} />)
   <mesh geometry={sphere(0.075,16,12)} material={plastic("#11151a")} position={[-0.16,3.34,0.42]}/>
   <mesh geometry={sphere(0.075,16,12)} material={plastic("#11151a")} position={[0.16,3.34,0.42]}/>
   <mesh geometry={sphere(0.12,16,12)} material={plastic("#30201d")} position={[0,3.12,0.42]} scale={[1,0.38,0.5]}/>
@@ -38,7 +49,7 @@ const BusExterior: React.FC<{t:number}> = ({t}) => (
   <mesh geometry={box(6.2,1.35,0.08,0.25,5)} material={glass} position={[0,3.35,6.55]}/>
   {[-2.25,-0.75,0.75,2.25].map(x=><mesh key={x} geometry={box(1.05,1.25,0.1,0.2,5)} material={glass} position={[x,3.35,-6.56]}/>)}
   {[-2.5,2.5].map(x=><mesh key={x} geometry={box(0.7,0.35,0.12)} material={lamp} position={[x,1.35,6.58]}/>)}
-  {[-2.3,2.3].map(x=><mesh key={x} geometry={box(1.3,1.3,0.5,0.45,5)} material={rubber} position={[x,0.7,3.7]}/>)}
+  {[-2.3,2.3].map(x=><group key={x} position={[x,0.7,3.7]}><mesh geometry={cyl(0.72,0.72,0.48,32)} material={rubber} rotation={[Math.PI/2,0,0]} {...S}/><mesh geometry={cyl(0.42,0.42,0.5,32)} material={metal("#394553")} rotation={[Math.PI/2,0,0]} {...S}/><mesh geometry={cyl(0.18,0.18,0.52,24)} material={chrome} rotation={[Math.PI/2,0,0]} {...S}/></group>)}
   <mesh geometry={box(6.4,0.18,0.3)} material={metal("#b5bdc7")} position={[0,0.45,0]}/>
  </group>
 );
