@@ -15,7 +15,6 @@ const darkCloth = plastic("#171c25");
 const paleCloth = plastic("#b9b5a9");
 const lamp = glow("#f6d99a", 2.5);
 const chrome = metal("#a9b8c8", 0.22);
-const warm = glow("#ffb45c", 1.8);
 const coat = plastic("#252c38", 0.82);
 const ghostSkin = plastic("#c6ccd3", 0.7);
 
