@@ -32,7 +32,7 @@ const Person: React.FC<{x:number;y?:number;z:number;ghost?:boolean;turn?:number}
   <mesh geometry={sphere(0.22,24,16)} material={plastic(ghost?"#424a55":"#0c1015")} position={[0.28,3.63,0.12]} scale={[0.85,0.55,0.9]} {...S}/>
   <mesh geometry={box(0.18,0.65,0.16,0.08)} material={coat} position={[0,2.5,0.38]} {...S}/>
   <mesh geometry={sphere(0.13,16,12)} material={plastic("#c4b89c")} position={[0,2.68,0.4]} scale={[1.5,0.55,0.5]} {...S}/>
-  {[2.45,2.2,1.95].map(yy=><mesh key={yy} geometry={sphere(0.035,10,8)} material={chrome} position={[0,yy,0.42]} />)
+  {[2.45,2.2,1.95].map(yy=><mesh key={yy} geometry={sphere(0.035,10,8)} material={chrome} position={[0,yy,0.42]} />)}
   <mesh geometry={sphere(0.075,16,12)} material={plastic("#11151a")} position={[-0.16,3.34,0.42]}/>
   <mesh geometry={sphere(0.075,16,12)} material={plastic("#11151a")} position={[0.16,3.34,0.42]}/>
   <mesh geometry={sphere(0.12,16,12)} material={plastic("#30201d")} position={[0,3.12,0.42]} scale={[1,0.38,0.5]}/>
