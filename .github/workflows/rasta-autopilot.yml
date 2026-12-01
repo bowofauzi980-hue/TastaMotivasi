@@ -30,7 +30,8 @@ jobs:
       - name: Create cinematic narration
         run: |
           mkdir -p public/audio out
-          .venv-tts/bin/edge-tts --voice id-ID-ArdiNeural --text "Malam itu, lampu jalan padam. Semua orang pulang, tapi seorang pemuda berhenti. Ia melihat jalan gelap, dan seorang anak takut menyeberang. Pemuda itu bisa saja terus pergi. Namun ia memilih kembali. Dengan alat sederhana, ia memperbaiki lampu itu. Tangannya kotor, sepatunya basah, dan beberapa kali ia hampir menyerah. Tapi ia mencoba sekali lagi. Saat lampu menyala, jalan kembali terang. Anak itu tersenyum, dan pemuda tadi ikut tersenyum. Kadang, kebaikan kecil yang kita lakukan hari ini, menjadi cahaya besar bagi orang lain." --write-media public/audio/rasta-narasi.mp3
+          .venv-tts/bin/edge-tts --voice id-ID-ArdiNeural --text "Malam itu, lampu jalan padam. Semua orang pulang, tapi seorang pemuda berhenti. Ia melihat jalan gelap, dan seorang anak takut menyeberang. Pemuda itu bisa saja terus pergi. Namun ia memilih kembali. Dengan alat sederhana, ia memperbaiki lampu itu. Tangannya kotor, sepatunya basah, dan beberapa kali ia hampir menyerah. Tapi ia mencoba sekali lagi. Saat lampu menyala, jalan kembali terang. Anak itu tersenyum, dan pemuda tadi ikut tersenyum. Kadang, kebaikan kecil yang kita lakukan hari ini, menjadi cahaya besar bagi orang lain." --write-media public/audio/rasta-narasi.mp3 --write-subtitles public/audio/rasta-narasi.vtt
+          node scripts/build-narration-timings.mjs
           test -s public/audio/rasta-narasi.mp3
       - name: Render and mix cinematic story
         env:
