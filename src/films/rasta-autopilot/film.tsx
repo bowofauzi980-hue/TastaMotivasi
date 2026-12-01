@@ -38,18 +38,19 @@ const SHOTS: ShotDef[] = [
  {at:32,set:"rasta-story-sun",look:"golden",cam:{p:[[1,6,16],[0,5,12]],t:[[0,4,0],[0,4,0]],fov:[44,36]},punch:[{at:33.1,amt:0.1}],render:({tl,T})=><><SceneWorld mood="sun"/><Avatar o={HERO} pose={P.cheer(tl)} expr="grin" pos={[0,0,1]}/></>}
 ];
 
+// Sentence-level captions with phrase-level timing (not word-by-word flicker).
 const words = [
- ["Malam",0.2,0.7],["itu,",0.71,1],["lampu",1.1,1.6],["jalan",1.61,2.05],["padam.",2.06,2.7],
- ["Semua",2.8,3.3],["orang",3.31,3.7],["pulang,",3.71,4.2],["tapi",4.21,4.5],["seorang",4.51,5],["pemuda",5.01,5.5],["berhenti.",5.51,6.2],
- ["Ia",6.4,6.7],["melihat",6.71,7.1],["jalan",7.11,7.5],["gelap,",7.51,8],["dan",8.01,8.3],["seorang",8.31,8.8],["anak",8.81,9.2],["takut",9.21,9.6],["menyeberang.",9.61,10.4],
- ["Pemuda",10.6,11.1],["itu",11.11,11.4],["bisa",11.41,11.7],["saja",11.71,12],["terus",12.01,12.4],["pergi.",12.41,12.8],
- ["Namun",13,13.5],["ia",13.51,13.7],["memilih",13.71,14.2],["kembali.",14.21,14.8],
- ["Dengan",15,15.4],["alat",15.41,15.7],["sederhana,",15.71,16.3],["ia",16.31,16.5],["memperbaiki",16.51,17.2],["lampu",17.21,17.6],["itu.",17.61,18],
- ["Tangannya",18.2,18.8],["kotor,",18.81,19.2],["sepatunya",19.21,19.8],["basah,",19.81,20.2],["dan",20.21,20.4],["beberapa",20.41,20.8],["kali",20.81,21.1],["ia",21.11,21.3],["hampir",21.31,21.7],["menyerah.",21.71,22.3],
- ["Tapi",22.5,22.8],["ia",22.81,23],["mencoba",23.01,23.4],["sekali",23.41,23.7],["lagi.",23.71,24.1],
- ["Saat",24.3,24.6],["lampu",24.61,25],["menyala,",25.01,25.5],["jalan",25.51,25.9],["kembali",25.91,26.3],["terang.",26.31,26.8],
- ["Anak",27,27.3],["itu",27.31,27.5],["tersenyum,",27.51,28],["dan",28.01,28.2],["pemuda",28.21,28.7],["tadi",28.71,29],["ikut",29.01,29.3],["tersenyum.",29.31,29.8],
- ["Kadang,",30,30.5],["kebaikan",30.51,31],["kecil",31.01,31.3],["yang",31.31,31.5],["kita",31.51,31.8],["lakukan",31.81,32.2],["hari",32.21,32.5],["ini,",32.51,32.8],["menjadi",32.81,33.3],["cahaya",33.31,33.7],["besar",33.71,34],["bagi",34.01,34.3],["orang",34.31,34.6],["lain.",34.61,35.1]
+  ["Malam itu, lampu jalan padam.",0.2,2.7],
+  ["Semua orang pulang, tapi seorang pemuda berhenti.",2.8,6.2],
+  ["Ia melihat jalan gelap, dan seorang anak takut menyeberang.",6.4,10.4],
+  ["Pemuda itu bisa saja terus pergi.",10.6,12.8],
+  ["Namun ia memilih kembali.",13,14.8],
+  ["Dengan alat sederhana, ia memperbaiki lampu itu.",15,18],
+  ["Tangannya kotor, sepatunya basah, dan beberapa kali ia hampir menyerah.",18.2,22.3],
+  ["Tapi ia mencoba sekali lagi.",22.5,24.1],
+  ["Saat lampu menyala, jalan kembali terang.",24.3,26.8],
+  ["Anak itu tersenyum, dan pemuda tadi ikut tersenyum.",27,29.8],
+  ["Kadang, kebaikan kecil yang kita lakukan hari ini, menjadi cahaya besar bagi orang lain.",30,35.1]
 ].map(([w,s,e])=>({w:String(w),s:Number(s),e:Number(e)}));
 
 export const RastaAutopilot = createFilm({
