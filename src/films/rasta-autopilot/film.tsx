@@ -30,14 +30,14 @@ const SceneWorld: React.FC<{ mood: "storm" | "dawn" | "sun" }> = ({ mood }) => {
  </>;
 };
 
-const SHOTS: ShotDef[] = [
+const SHOTS: ShotDef[] = ([
  {at:0,set:"rasta-story-storm",look:"night",cam:{p:[[9,5,12],[7,4,9]],t:[[0,3,0],[0,3,0]],fov:[46,40]},render:({tl,T})=><><SceneWorld mood="storm"/><Avatar o={HERO} pose={P.think(tl)} expr="worried" pos={[-1,0,2]} yaw={0.2}/></>},
  {at:5,set:"rasta-story-storm",look:"night",cam:{p:[[-5,3.5,8],[-3,3.8,6]],t:[[0,3,0],[0,3,0]],fov:[40,34]},punch:[{at:6.2,amt:0.13}],render:({tl,T})=><><SceneWorld mood="storm"/><Avatar o={HERO} pose={P.shocked(tl)} expr="shock" pos={[-1,0,2]} yaw={-0.4}/><Avatar o={{...HERO,shirt:"#e7b93f",sleeve:"#e7b93f",pants:"#315b8c",shoes:"#f4f0df",trim:"#ffffff"}} pose={P.shocked(tl)} expr="worried" pos={[3,0,0.5]} scale={0.72}/></>},
  {at:10,set:"rasta-story-dawn",look:"dusk",cam:{p:[[13,6,14],[8,4.5,10]],t:[[0,3,0],[1,3,0]],fov:[50,43]},render:({tl,T})=><><SceneWorld mood="dawn"/><Avatar o={HERO} pose={P.walk(tl,1.1)} expr="determined" pos={[-2+tl*0.7,0,3]}/></>},
  {at:17,set:"rasta-story-dawn",look:"golden",cam:{p:[[4,3.4,8],[2.5,3,6]],t:[[0,3.8,0],[0,3.8,0]],fov:[34,30]},punch:[{at:18.1,amt:0.12}],render:({tl,T})=><><SceneWorld mood="dawn"/><Avatar o={HERO} pose={P.pull(tl)} expr="worried" pos={[0,0,2]}/></>},
  {at:24,set:"rasta-story-sun",look:"golden",cam:{p:[[-8,6,12],[-5,4.5,9]],t:[[0,4,0],[0,4,0]],fov:[48,40]},render:({tl,T})=><><SceneWorld mood="sun"/><Avatar o={HERO} pose={P.explain(tl)} expr="determined" pos={[-1+tl*0.45,0,2]}/></>},
  {at:32,set:"rasta-story-sun",look:"golden",cam:{p:[[1,6,16],[0,5,12]],t:[[0,4,0],[0,4,0]],fov:[44,36]},punch:[{at:33.1,amt:0.1}],render:({tl,T})=><><SceneWorld mood="sun"/><Avatar o={HERO} pose={P.cheer(tl)} expr="grin" pos={[0,0,1]}/></>}
-] as ShotDef[]).map((shot: ShotDef, i: number) => ({ ...shot, at: NARRATION_CUES[[0, 2, 4, 5, 8, 10][i]].s }));
+ ] as ShotDef[]).map((shot: ShotDef, i: number) => ({ ...shot, at: NARRATION_CUES[[0, 2, 4, 5, 8, 10][i]].s }));
 
 // Captions are generated from Edge-TTS VTT; no guessed sentence timestamps.
 const words = NARRATION_CUES.map((cue) => ({ ...cue }));
