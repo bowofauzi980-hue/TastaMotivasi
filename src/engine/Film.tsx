@@ -168,16 +168,16 @@ const loadFont = () =>
 export type CaptionStyle = { color: string; stroke: string; size: number; top: number };
 const DEFAULT_CAPTION: CaptionStyle = { color: "#ffd21f", stroke: "#1b1206", size: 92, top: 0.69 };
 
-const Caption: React.FC<{ T: number; captions: Captions; st: CaptionStyle }> = ({ T, captions, st }) => {
+const Caption: React.FC<{ T: number; captions: Captions; st: CaptionStyle; width: number; height: number }> = ({ T, captions, st, width, height }) => {
   const line = captions.lineAt(T);
   if (!line) return null;
   const k = clamp((T - line.start) / 0.16);
   const sc = 0.94 + 0.06 * easeOut(k);
   return (
-    <div style={{ position: "absolute", left: 54, right: 54, top: 1920 * 0.735, display: "flex", justifyContent: "center", transform: `scale(${sc})`, transformOrigin: "50% 50%", opacity: clamp(k * 1.8) }}>
-      <div style={{ display: "flex", flexWrap: "wrap", justifyContent: "center", alignItems: "center", gap: "0.16em 0.28em", maxWidth: 960, padding: "18px 30px", borderRadius: 22, background: "rgba(5, 9, 18, 0.78)", border: "2px solid rgba(255,255,255,0.16)", boxShadow: "0 10px 34px rgba(0,0,0,0.42)", textAlign: "center" }}>
+    <div style={{ position: "absolute", left: width * 0.05, right: width * 0.05, top: height * st.top, display: "flex", justifyContent: "center", transform: `scale(${sc})`, transformOrigin: "50% 50%", opacity: clamp(k * 1.8) }}>
+      <div style={{ display: "flex", flexWrap: "wrap", justifyContent: "center", alignItems: "center", gap: "0.16em 0.28em", maxWidth: width * 0.88, padding: `${Math.round(Math.min(width,height)*0.018)}px ${Math.round(Math.min(width,height)*0.028)}px`, borderRadius: Math.round(Math.min(width,height)*0.02), background: "rgba(5, 9, 18, 0.78)", border: "2px solid rgba(255,255,255,0.16)", boxShadow: "0 10px 34px rgba(0,0,0,0.42)", textAlign: "center" }}>
         {line.words.map((word, i) => (
-          <span key={word.s + "-" + i} style={{ fontFamily: FONT, fontWeight: 800, fontSize: 66, color: i === line.active ? "#ffc83d" : "#ffffff", textShadow: i === line.active ? "0 2px 12px rgba(255,190,45,0.35)" : "0 2px 8px rgba(0,0,0,0.4)", letterSpacing: -1 }}>{word.w}</span>
+          <span key={word.s + "-" + i} style={{ fontFamily: FONT, fontWeight: 800, fontSize: Math.round(Math.min(width,height)*0.061), color: i === line.active ? "#ffc83d" : "#ffffff", textShadow: i === line.active ? "0 2px 12px rgba(255,190,45,0.35)" : "0 2px 8px rgba(0,0,0,0.4)", letterSpacing: -1 }}>{word.w}</span>
         ))}
       </div>
     </div>
