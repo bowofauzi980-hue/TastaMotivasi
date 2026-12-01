@@ -32,8 +32,11 @@ export const makeCaptions = (raw: { words: Word[] }, fix: Record<string, string>
     const hold = next ? Math.min(next.s, cur.e + 0.35) : cur.e + 0.4;
     return t < hold ? { w: cur.w, s: cur.s } : null;
   };
+  // Multi-word entries are sentence captions, rendered one phrase per line.
+  const phraseMode = words.some((w) => w.w.includes(" "));
   const lines: Word[][] = [];
-  for (let i = 0; i < words.length; i += 4) lines.push(words.slice(i, i + 4));
+  if (phraseMode) lines.push(...words.map((w) => [w]));
+  else for (let i = 0; i < words.length; i += 4) lines.push(words.slice(i, i + 4));
   const lineAt = (t: number) => {
     for (let i = 0; i < lines.length; i++) {
       const line = lines[i];
