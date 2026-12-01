@@ -37,7 +37,7 @@ const SHOTS: ShotDef[] = [
  {at:17,set:"rasta-story-dawn",look:"golden",cam:{p:[[4,3.4,8],[2.5,3,6]],t:[[0,3.8,0],[0,3.8,0]],fov:[34,30]},punch:[{at:18.1,amt:0.12}],render:({tl,T})=><><SceneWorld mood="dawn"/><Avatar o={HERO} pose={P.pull(tl)} expr="worried" pos={[0,0,2]}/></>},
  {at:24,set:"rasta-story-sun",look:"golden",cam:{p:[[-8,6,12],[-5,4.5,9]],t:[[0,4,0],[0,4,0]],fov:[48,40]},render:({tl,T})=><><SceneWorld mood="sun"/><Avatar o={HERO} pose={P.explain(tl)} expr="determined" pos={[-1+tl*0.45,0,2]}/></>},
  {at:32,set:"rasta-story-sun",look:"golden",cam:{p:[[1,6,16],[0,5,12]],t:[[0,4,0],[0,4,0]],fov:[44,36]},punch:[{at:33.1,amt:0.1}],render:({tl,T})=><><SceneWorld mood="sun"/><Avatar o={HERO} pose={P.cheer(tl)} expr="grin" pos={[0,0,1]}/></>}
-].map((shot, i) => ({ ...shot, at: NARRATION_CUES[[0, 2, 4, 5, 8, 10][i]].s }));
+] as ShotDef[]).map((shot: ShotDef, i: number) => ({ ...shot, at: NARRATION_CUES[[0, 2, 4, 5, 8, 10][i]].s }));
 
 // Captions are generated from Edge-TTS VTT; no guessed sentence timestamps.
 const words = NARRATION_CUES.map((cue) => ({ ...cue }));
