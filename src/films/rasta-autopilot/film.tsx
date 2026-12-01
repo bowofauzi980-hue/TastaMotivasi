@@ -6,6 +6,7 @@ import { plastic, glow } from "../../engine/mats.ts";
 import { makeCaptions } from "../../engine/captions.ts";
 import { createFilm, type ShotDef } from "../../engine/Film.tsx";
 import * as P from "../../engine/poses.ts";
+import { NARRATION_CUES } from "./narration-timing.generated.ts";
 
 // RASTA AUTOPILOT v2: cinematic story beats, varied framing, expressive posing.
 const HERO: Outfit = {
@@ -39,22 +40,10 @@ const SHOTS: ShotDef[] = [
 ];
 
 // Sentence-level captions with phrase-level timing (not word-by-word flicker).
-const words = [
-  ["Malam itu, lampu jalan padam.",0.2,2.7],
-  ["Semua orang pulang, tapi seorang pemuda berhenti.",2.8,6.2],
-  ["Ia melihat jalan gelap, dan seorang anak takut menyeberang.",6.4,10.4],
-  ["Pemuda itu bisa saja terus pergi.",10.6,12.8],
-  ["Namun ia memilih kembali.",13,14.8],
-  ["Dengan alat sederhana, ia memperbaiki lampu itu.",15,18],
-  ["Tangannya kotor, sepatunya basah, dan beberapa kali ia hampir menyerah.",18.2,22.3],
-  ["Tapi ia mencoba sekali lagi.",22.5,24.1],
-  ["Saat lampu menyala, jalan kembali terang.",24.3,26.8],
-  ["Anak itu tersenyum, dan pemuda tadi ikut tersenyum.",27,29.8],
-  ["Kadang, kebaikan kecil yang kita lakukan hari ini, menjadi cahaya besar bagi orang lain.",30,35.1]
-].map(([w,s,e])=>({w:String(w),s:Number(s),e:Number(e)}));
+const words = NARRATION_CUES.map((cue) => ({ ...cue }));
 
 export const RastaAutopilot = createFilm({
  shots:SHOTS,captions:makeCaptions({words}),vo:"audio/rasta-narasi.mp3",
  offset:0,voLen:36,tail:2,
- caption:{size:64,top:0.72}
+ caption:{size:58,top:0.72}
 });
