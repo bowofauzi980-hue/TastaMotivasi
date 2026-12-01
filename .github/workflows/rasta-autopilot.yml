@@ -37,6 +37,19 @@ jobs:
           GL: swangle
         run: |
           node scripts/render-final.mjs --comp=RastaAutopilotFinal --out=out/RASTA-ANIMATION-V2.mp4 --vo=public/audio/rasta-narasi.mp3 --offset=0 --seg=4 --crf=18
+      - name: Render visual QA stills and contact sheet
+        env:
+          GL: swangle
+        run: |
+          node scripts/stills.mjs RastaAutopilotFinal 2,5,8,11,14,17,20,23,26,29,32,35 out/visual-qa
+          test -s out/visual-qa/_sheet.jpg
+      - name: Upload visual QA contact sheet
+        uses: actions/upload-artifact@v4
+        with:
+          name: RASTA-V3-VISUAL-QA
+          path: out/visual-qa/
+          if-no-files-found: error
+          retention-days: 7
       - name: Verify MP4, narration, and decode
         run: |
           set -euo pipefail
