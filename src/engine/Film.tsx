@@ -234,7 +234,7 @@ export const createFilm = (cfg: FilmConfig) => {
               <Scene shots={cfg.shots} T={T} end={end} frame={frame} />
             </ThreeCanvas>
             <div style={{ position: "absolute", inset: 0, width: 1080, height: 1920, transform: `scale(${width / 1080})`, transformOrigin: "0 0" }}>
-              <Caption T={T} captions={cfg.captions} st={st} />
+              <Caption T={T} captions={cfg.captions} st={st} width={width} height={height} />
             </div>
           </>
         ) : null}
