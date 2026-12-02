@@ -52,7 +52,7 @@ const starts=[0,6.2,12.8,14.8,24.2,29.8];
 const mapped=(SHOTS as ShotDef[]).map((s,i)=>({...s,at:cues.find(c=>c.s===starts[i])?.s ?? starts[i]}));
 
 export const RastaAutopilot = createFilm({
- shots:mapped,captions:makeCaptions({words:cues}),vo:"audio/rasta-narasi.mp3",
+ shots:mapped,captions:makeCaptions({words:cues.map(c=>({...c}))}),vo:"audio/rasta-narasi.mp3",
  offset:0,voLen:36,tail:2,
  caption:{size:58,top:0.72}
 });
